@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+/* Keep room for the scrollbar, so a short list doesn't nudge the page sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--font);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.message {
+  padding-block: 48px;
+}
+.message h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+.message p {
+  max-width: 65ch;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.button,
+.field {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+.field {
+  padding: 0 10px;
+}
+.field::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.button {
+  padding: 0 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.button:hover:enabled {
+  background: var(--hover);
+}
+.button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.button.small {
+  height: 30px;
+  padding: 0 10px;
+}
+/* A player's name that opens their details. */
+.player-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+.player-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.muted {
+  color: var(--muted);
+}
+.notice {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  background: var(--raised);
+  border-left: 3px solid var(--accent);
+}
+@media (max-width: 760px) {
+  .page {
+    padding-inline: 14px;
+  }
+}

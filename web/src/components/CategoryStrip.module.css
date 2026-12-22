@@ -1,0 +1,22 @@
+.strip {
+  display: inline-flex;
+  gap: 2px;
+  height: 20px;
+  vertical-align: middle;
+}
+.strip i {
+  width: var(--strip-cell, 9px);
+  background: var(--raised);
+}
+.strip .goodLight {
+  background: var(--strip-good-light);
+}
+.strip .goodStrong {
+  background: var(--strip-good-strong);
+}
+.strip .badLight {
+  background: var(--strip-bad-light);
+}
+.strip .badStrong {
+  background: var(--strip-bad-strong);
+}

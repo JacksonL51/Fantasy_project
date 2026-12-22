@@ -1,0 +1,27 @@
+.group {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.group button {
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.group button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.group button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.group button:hover {
+  color: var(--ink);
+}
+.group button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}

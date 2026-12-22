@@ -6,8 +6,8 @@ for rankings, building your own teams and checking trades.
 
 The pipeline pulls NBA stats with [`nba_api`](https://github.com/swar/nba_api), learns how
 players' per-minute production changes from one season to the next, estimates minutes and
-games played, and fits every team to a realistic minutes budget. The results feed a
-Streamlit app with three pages:
+games played, and fits every team to a realistic minutes budget. The results feed an
+app with four pages (plus the older Streamlit version of it):
 
 - **Rankings:** every player ranked by 9-category fantasy value, with search, a team filter,
   click-to-sort columns and color-coded category strengths.
@@ -56,18 +56,31 @@ and 4. Rerun steps 2 and 3 when a new season of history has been added. The back
 
 ## Using the app
 
+It needs Node.js 22 or newer. Build it once, and again after its code changes:
+
+```bash
+cd web
+npm install
+npm run build
+```
+
+Then, from the project root, run `python src/serve.py` and open http://localhost:8600. Rerun
+`src/project.py` to update the projections; the open page picks them up when you return to it.
+Click a player's name for details, or press `/` on any page to find a player.
+
+The older Streamlit version still works until it's removed. Edit your teams in only one of the
+two at a time, since each saves the whole teams file:
+
 ```bash
 streamlit run src/dashboard.py
 ```
 
-The app needs Streamlit 1.66 or newer. It reads the projections file, so rerun
-`src/project.py` and refresh the page to see new projections. Restart the app after editing
-any of its code.
+It needs Streamlit 1.66 or newer, and a restart after editing any of its code.
 
 **My Team.** Use **New team** to start a team. It gets the next free name (Team1, Team2 and
 so on), which you can change. Add players from the scrollable list or by searching, then
-choose **Save team** or **Discard**. A new team isn't saved until you save it, and it's lost
-if you reload the page. After that, every change to a saved team saves right away. Each team
+choose **Save team** or **Discard**. A new team isn't saved until you save it; until then it's
+kept in your browser (Streamlit loses it if you reload). After that, every change to a saved team saves right away. Each team
 keeps its own roster and league size (6 to 16 teams, 10 by default).
 
 **Trade Analyzer.** Choose one of your teams, tick the players you'd give and search for the
@@ -129,9 +142,13 @@ src/
   rankings.py            fantasy value and rankings
   team_analysis.py       team stats, feedback and trade comparisons
   league_store.py        save and load your teams
+  player_data.py         load projections with ranks and player notes, for both apps
+  api/                   JSON API for the new UI (see docs/ui-architecture.md)
+  serve.py               start the new UI and its API
   dashboard.py           app entry point
-  app_shared.py          app data loading, tables and styling
+  app_shared.py          app tables and styling
   app_pages/             the Rankings, My Team and Trade Analyzer pages
+web/                     the new UI (React and TypeScript)
 analysis/                one-off test scripts (usage tests) and their results
 tests/                   unit tests for team analysis, saving, rookies and usage
 data/raw/                downloaded data (not in git)
@@ -143,9 +160,12 @@ data/league/             your saved teams (not in git)
 
 ```bash
 python -m unittest discover tests
+cd web && npm test
+cd web && npm run test:e2e
 ```
 
-The tests cover team stats, trade comparisons (including uneven trades), saving teams and
+The last one clicks through the app in your installed Chrome, with made-up players and teams.
+The tests cover the API, team stats, trade comparisons (including uneven trades), saving teams and
 team names, rookie priors and the usage measures. The projection pipeline as a whole is
 checked by the backtest instead.
 

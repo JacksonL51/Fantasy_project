@@ -1,26 +1,31 @@
 """Data loading, tables and styling shared by the app's pages."""
 
 import html
-import unicodedata
 from datetime import datetime
 from functools import partial
-from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-from rankings import rank_players
+from player_data import (  # noqa: F401 (some are re-exported for the pages)
+    CURRENT,
+    OUT_FOR_SEASON_PATH,
+    PRESEASON,
+    PRESEASON_PROJECTIONS_PATH,
+    PROJECTIONS_PATH,
+    ROOKIE_DETAIL_FILES,
+    TINT_LIGHT_FROM,
+    TINT_STRONG_FROM,
+    as_of_text,
+    height_text,
+    is_rookie,
+    plain_text,
+    read_out_for_season,
+    read_players,
+    read_rookie_details,
+)
 from team_analysis import average_player
 
-PROJECTIONS_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "data"
-    / "processed"
-    / "projections_by_team.csv"
-)
-PRESEASON_PROJECTIONS_PATH = PROJECTIONS_PATH.parent / "projections_preseason.csv"
-CURRENT = "Current"
-PRESEASON = "Preseason"
 PROJECTION_VIEW_KEY = "projection_view"
 # Widget state is dropped when a page without the widget runs, so the chosen view is also
 # kept under its own key to carry it between Rankings and Rookies.
@@ -50,11 +55,6 @@ SEASON_TOTALS = "Season totals"
 # A new team stays in the session until it's saved. Pages can use it while it's unsaved.
 DRAFT_KEY = "unsaved_team"
 DRAFT_CHOICE = "unsaved"
-
-# Category tint: blue is a strength, red is a weakness, no tint is near average. The bands
-# are category z-scores from rankings.py, with turnovers already flipped so blue is good.
-TINT_LIGHT_FROM = 1.0
-TINT_STRONG_FROM = 2.0
 
 # The full table keeps this height whatever the filter returns, so the page never changes
 # length (and the browser never has to jump) while someone searches.
@@ -117,53 +117,10 @@ THEMES = {
 }
 
 
-def plain_text(text: str) -> str:
-    """Lowercase and strip accents, so 'jokic' finds 'Jokić'."""
-    decomposed = unicodedata.normalize("NFKD", str(text))
-    return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
-
-
-def injury_note(row: pd.Series, view: str = "Current") -> str:
-    """'Out until Dec 21' / 'Day-to-day' from the injury columns; blank when healthy.
-    In the preseason view: 'Out first 11 games'."""
-    status = row.get("INJURY_STATUS")
-    if pd.isna(status) or not status:
-        return ""
-    if view == PRESEASON:
-        games = row.get("GAMES_OUT_AHEAD")
-        return f"Out first {int(round(games))} games" if pd.notna(games) else "Injured"
-    if status == "GTD":
-        return "Day-to-day"
-    back = pd.to_datetime(row.get("RETURN_DATE"), errors="coerce")
-    return f"Out until {back:%b} {back.day}" if pd.notna(back) else "Out, no timetable"
-
-
-def data_note(row: pd.Series, view: str = "Current") -> str:
-    injury = injury_note(row, view)
-    base = _history_note(row)
-    return " · ".join(note for note in (injury, base) if note)
-
-
-def _history_note(row: pd.Series) -> str:
-    if row["NO_PRIOR_DATA"]:
-        if row.get("ROOKIE_PRIOR", False) == True:  # noqa: E712 (numpy bools)
-            pick = row.get("DRAFT_PICK")
-            return f"Rookie, pick {int(pick)}" if pd.notna(pick) else "Rookie, undrafted"
-        return "No recent NBA seasons"
-    if row["STALE_DATA"]:
-        return "Missed last season"
-    return ""
-
-
 @st.cache_data
-def load_players(path: str, modified: float, view: str = "Current") -> pd.DataFrame:
+def load_players(path: str, modified: float, view: str = CURRENT) -> pd.DataFrame:
     """Load projections with ranks, best first. `modified` refreshes the cache on file change."""
-    projections = pd.read_csv(path)
-    rankings = rank_players(projections).drop(columns=["PLAYER_NAME", "TEAM_ABBREVIATION"])
-    frame = rankings.merge(projections, on="PLAYER_ID", how="left", validate="one_to_one")
-    frame["NOTE"] = frame.apply(data_note, axis=1, view=view)
-    frame["SEARCH_NAME"] = frame["PLAYER_NAME"].map(plain_text)
-    return frame
+    return read_players(path, view)
 
 
 def require_players(view: str = CURRENT) -> tuple[pd.DataFrame, datetime]:
@@ -177,17 +134,6 @@ def require_players(view: str = CURRENT) -> tuple[pd.DataFrame, datetime]:
         st.stop()
     modified = path.stat().st_mtime
     return load_players(str(path), modified, view), datetime.fromtimestamp(modified)
-
-
-def as_of_text(players: pd.DataFrame, view: str = CURRENT) -> str:
-    """'As of Nov 10, 2026' from the projections' AS_OF column (latest game included)."""
-    stamp = players["AS_OF"].dropna().astype(str) if "AS_OF" in players.columns else pd.Series(dtype=str)
-    stamp = stamp[stamp != ""]
-    when = pd.to_datetime(stamp.iloc[0], errors="coerce") if len(stamp) else pd.NaT
-    if pd.isna(when):
-        return ""
-    day = f"{when:%b} {when.day}, {when:%Y}"
-    return f"Preseason · opening night {day}" if view == PRESEASON else f"As of {day}"
 
 
 def show_as_of(players: pd.DataFrame, view: str = CURRENT) -> None:
@@ -217,61 +163,25 @@ def projection_view_control(column=None) -> str:
     return choice
 
 
-OUT_FOR_SEASON_PATH = PROJECTIONS_PATH.parent / "out_for_season.csv"
-
-
 @st.cache_data
 def _out_for_season(modified: float) -> pd.DataFrame:
-    return pd.read_csv(OUT_FOR_SEASON_PATH)
+    return read_out_for_season()
 
 
 def out_for_season() -> pd.DataFrame:
-    """Players project.py dropped as out for the season (empty if none or no file)."""
-    if not OUT_FOR_SEASON_PATH.exists():
-        return pd.DataFrame(columns=["PLAYER_ID", "PLAYER_NAME", "TEAM_ABBREVIATION"])
-    return _out_for_season(OUT_FOR_SEASON_PATH.stat().st_mtime)
-
-
-DATA_DIR = PROJECTIONS_PATH.parent.parent
-ROOKIE_DETAIL_FILES = {
-    "college": DATA_DIR / "processed" / "college_stats.csv",
-    "ages": DATA_DIR / "raw" / "rookie_ages.csv",
-    "positions": DATA_DIR / "raw" / "player_positions.csv",
-}
-
-
-def is_rookie(frame: pd.DataFrame) -> pd.Series:
-    """Rostered players with no NBA season who got the rookie projection."""
-    flag = frame["ROOKIE_PRIOR"] if "ROOKIE_PRIOR" in frame else pd.Series(False, index=frame.index)
-    return frame["NO_PRIOR_DATA"].eq(True) & flag.eq(True)
+    """Players out for the season, refreshed when the file changes."""
+    return _out_for_season(OUT_FOR_SEASON_PATH.stat().st_mtime if OUT_FOR_SEASON_PATH.exists() else 0)
 
 
 @st.cache_data
 def _rookie_details(stamps: tuple) -> pd.DataFrame:
-    """Age, height, position and final college season keyed by PLAYER_ID."""
-    details = pd.DataFrame(columns=["PLAYER_ID"])
-    paths = ROOKIE_DETAIL_FILES
-    if paths["ages"].exists():
-        ages = pd.read_csv(paths["ages"], usecols=["PLAYER_ID", "AGE"])
-        details = details.merge(ages, on="PLAYER_ID", how="outer")
-    if paths["positions"].exists():
-        positions = pd.read_csv(paths["positions"], usecols=["PLAYER_ID", "POSITION", "HEIGHT_IN"])
-        details = details.merge(positions.drop_duplicates("PLAYER_ID"), on="PLAYER_ID", how="outer")
-    if paths["college"].exists():
-        college = pd.read_csv(paths["college"]).drop_duplicates("PLAYER_ID")
-        college = college[["PLAYER_ID", "TEAM", "COLLEGE_YEAR", "CLASS", "GP", "PTS", "TREB", "AST", "STL", "BLK", "BPM"]]
-        details = details.merge(college, on="PLAYER_ID", how="outer")
-    return details
+    return read_rookie_details()
 
 
 def rookie_details() -> pd.DataFrame:
     """Rookie details, refreshed when any source file changes. Missing files leave blanks."""
     stamps = tuple(path.stat().st_mtime if path.exists() else 0 for path in ROOKIE_DETAIL_FILES.values())
     return _rookie_details(stamps)
-
-
-def height_text(inches: float) -> str:
-    return f"{int(inches) // 12}'{int(inches) % 12}\"" if pd.notna(inches) else ""
 
 
 def team_choices(league) -> list:

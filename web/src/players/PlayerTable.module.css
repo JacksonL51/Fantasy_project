@@ -1,0 +1,206 @@
+/* Fixed widths: the columns hold still however many players a search leaves. */
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.sticky thead th {
+  position: sticky;
+  top: calc(var(--bar-height) + var(--tools-height) + 1px);
+  z-index: 7;
+}
+.table thead th {
+  padding: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--muted);
+  color: var(--muted);
+  font-weight: 600;
+  text-align: right;
+}
+.plainHead {
+  display: block;
+  padding: 8px;
+}
+.table thead button {
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-align: inherit;
+}
+.table thead button:hover,
+.table th[aria-sort] button {
+  color: var(--ink);
+}
+.table thead button:focus-visible {
+  outline-offset: -2px;
+}
+.table th[aria-sort] button {
+  box-shadow: inset 0 -3px var(--accent);
+}
+/* An ascending column carries its accent on top. */
+.table th[aria-sort="ascending"] button {
+  box-shadow: inset 0 3px var(--accent);
+}
+.table tbody td,
+.table tbody th {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+.table tbody tr:hover > * {
+  background-color: var(--hover);
+}
+.table .name {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+.table .action {
+  width: 92px;
+}
+.table .rank {
+  width: 44px;
+  color: var(--muted);
+}
+.mine .playerName {
+  color: var(--accent);
+}
+.team {
+  margin-left: 8px;
+  color: var(--muted);
+}
+.note {
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 0.86em;
+}
+.table .value {
+  width: 72px;
+}
+.table .playing {
+  width: 56px;
+}
+.table tbody .value {
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.table .stat {
+  width: 62px;
+  border-left: 2px solid var(--bg);
+}
+.table tbody tr .goodLight,
+.table tbody tr:hover > .goodLight {
+  background-color: var(--good-light);
+}
+.table tbody tr .goodStrong,
+.table tbody tr:hover > .goodStrong {
+  background-color: var(--good-strong);
+  font-weight: 600;
+}
+.table tbody tr .badLight,
+.table tbody tr:hover > .badLight {
+  background-color: var(--bad-light);
+}
+.table tbody tr .badStrong,
+.table tbody tr:hover > .badStrong {
+  background-color: var(--bad-strong);
+  font-weight: 600;
+}
+.label {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .note {
+    display: none;
+  }
+  .table .stat {
+    width: 47px;
+  }
+  .table thead button,
+  .plainHead,
+  .table tbody td,
+  .table tbody th {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 900px) {
+  .table .playing {
+    display: none;
+  }
+}
+
+/* Phone: each player is a short block with a strip; the numbers open underneath. */
+@media (max-width: 760px) {
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .table tbody tr:hover > * {
+    background-color: transparent;
+  }
+  .table tbody td,
+  .table tbody th {
+    padding: 0 4px;
+    border: 0;
+    white-space: normal;
+  }
+  .note {
+    display: block;
+    margin-left: 0;
+  }
+  .table .rank {
+    width: auto;
+    text-align: left;
+  }
+  .table .value,
+  .table .stat,
+  .table .playing {
+    width: auto;
+  }
+  .table .strip {
+    display: flex;
+    grid-column: 2 / 4;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 6px;
+    --strip-cell: 20px;
+  }
+  .strip button {
+    padding: 6px 0 6px 12px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+  }
+  .table .stat,
+  .table .playing {
+    display: none;
+  }
+  .table .open .stat,
+  .table .open .playing {
+    display: flex;
+    grid-column: 2 / 4;
+    justify-content: space-between;
+    padding: 4px 8px;
+  }
+  .label {
+    display: inline;
+    font-weight: 400;
+  }
+}

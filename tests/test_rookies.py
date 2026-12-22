@@ -156,6 +156,7 @@ class TeamOpportunityTests(unittest.TestCase):
         rng = np.random.default_rng(1)
         rookies["TOTAL_CROWD_REL"] = rng.normal(0, 0.2, len(rookies))
         rookies["VACATED_SHARE_REL"] = rng.normal(0, 0.2, len(rookies))
+        rookies["TEAM_QUALITY_REL"] = rng.normal(0, 0.2, len(rookies))
         rookies["MPG"] = rookies["MPG"] - 10 * rookies["TOTAL_CROWD_REL"]
         models = R.fit_rookie_models(rookies, STATS)
         self.assertIn("TOTAL_CROWD_REL", models["minutes_features"])

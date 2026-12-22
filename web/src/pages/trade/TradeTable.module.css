@@ -1,0 +1,19 @@
+.section th[colspan] {
+  padding: 14px 8px 6px;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+}
+.team > *,
+.team th[scope] {
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .section th[colspan] {
+    grid-column: 1 / -1;
+    padding: 12px 0 0;
+  }
+  .team .blank[class] {
+    display: none;
+  }
+}

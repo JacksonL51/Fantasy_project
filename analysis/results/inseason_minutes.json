@@ -1,0 +1,193 @@
+{
+  "n_rows": 13896,
+  "summary": [
+    {
+      "cutoff": 10,
+      "blend_recent": 3.41,
+      "blend_recent_corrected": 3.413,
+      "blend_recent_corrected_hold": 3.316,
+      "blend_season": 3.411,
+      "last10": 4.061,
+      "prior": 4.235,
+      "season": 4.054
+    },
+    {
+      "cutoff": 20,
+      "blend_recent": 3.337,
+      "blend_recent_corrected": 3.335,
+      "blend_recent_corrected_hold": 3.257,
+      "blend_season": 3.354,
+      "last10": 3.89,
+      "prior": 4.36,
+      "season": 3.736
+    },
+    {
+      "cutoff": 41,
+      "blend_recent": 3.32,
+      "blend_recent_corrected": 3.317,
+      "blend_recent_corrected_hold": 3.248,
+      "blend_season": 3.426,
+      "last10": 3.745,
+      "prior": 4.714,
+      "season": 3.601
+    },
+    {
+      "cutoff": 60,
+      "blend_recent": 3.657,
+      "blend_recent_corrected": 3.619,
+      "blend_recent_corrected_hold": 3.574,
+      "blend_season": 4.003,
+      "last10": 3.852,
+      "prior": 5.272,
+      "season": 4.087
+    }
+  ],
+  "wins": {
+    "10": {
+      "blend_season vs prior": 7,
+      "blend_season vs season": 7,
+      "recent vs blend_season": 4,
+      "corrected vs recent": 3,
+      "hold vs corrected": 7,
+      "of": 7
+    },
+    "20": {
+      "blend_season vs prior": 7,
+      "blend_season vs season": 7,
+      "recent vs blend_season": 5,
+      "corrected vs recent": 4,
+      "hold vs corrected": 7,
+      "of": 7
+    },
+    "41": {
+      "blend_season vs prior": 7,
+      "blend_season vs season": 7,
+      "recent vs blend_season": 7,
+      "corrected vs recent": 4,
+      "hold vs corrected": 7,
+      "of": 7
+    },
+    "60": {
+      "blend_season vs prior": 7,
+      "blend_season vs season": 6,
+      "recent vs blend_season": 7,
+      "corrected vs recent": 6,
+      "hold vs corrected": 3,
+      "of": 7
+    }
+  },
+  "params_2026": [
+    {
+      "cutoff": 10,
+      "variant": "blend_season",
+      "k": 5.0,
+      "r": 0.0,
+      "power": 0.0
+    },
+    {
+      "cutoff": 10,
+      "variant": "blend_recent",
+      "k": 5.0,
+      "r": 0.5,
+      "power": 0.0
+    },
+    {
+      "cutoff": 10,
+      "variant": "blend_recent_corrected",
+      "k": 5.0,
+      "r": 0.5,
+      "power": 0.0
+    },
+    {
+      "cutoff": 10,
+      "variant": "blend_recent_corrected_hold",
+      "k": 5.0,
+      "r": 0.5,
+      "power": 0.5
+    },
+    {
+      "cutoff": 20,
+      "variant": "blend_season",
+      "k": 10.0,
+      "r": 0.0,
+      "power": 0.0
+    },
+    {
+      "cutoff": 20,
+      "variant": "blend_recent",
+      "k": 10.0,
+      "r": 0.5,
+      "power": 0.0
+    },
+    {
+      "cutoff": 20,
+      "variant": "blend_recent_corrected",
+      "k": 10.0,
+      "r": 0.5,
+      "power": 0.0
+    },
+    {
+      "cutoff": 20,
+      "variant": "blend_recent_corrected_hold",
+      "k": 10.0,
+      "r": 0.5,
+      "power": 0.5
+    },
+    {
+      "cutoff": 41,
+      "variant": "blend_season",
+      "k": 10.0,
+      "r": 0.0,
+      "power": 0.0
+    },
+    {
+      "cutoff": 41,
+      "variant": "blend_recent",
+      "k": 10.0,
+      "r": 0.5,
+      "power": 0.0
+    },
+    {
+      "cutoff": 41,
+      "variant": "blend_recent_corrected",
+      "k": 10.0,
+      "r": 0.5,
+      "power": 0.0
+    },
+    {
+      "cutoff": 41,
+      "variant": "blend_recent_corrected_hold",
+      "k": 10.0,
+      "r": 0.5,
+      "power": 0.25
+    },
+    {
+      "cutoff": 60,
+      "variant": "blend_season",
+      "k": 10.0,
+      "r": 0.0,
+      "power": 0.0
+    },
+    {
+      "cutoff": 60,
+      "variant": "blend_recent",
+      "k": 10.0,
+      "r": 0.75,
+      "power": 0.0
+    },
+    {
+      "cutoff": 60,
+      "variant": "blend_recent_corrected",
+      "k": 10.0,
+      "r": 0.75,
+      "power": 0.0
+    },
+    {
+      "cutoff": 60,
+      "variant": "blend_recent_corrected_hold",
+      "k": 10.0,
+      "r": 0.75,
+      "power": 0.25
+    }
+  ]
+}
