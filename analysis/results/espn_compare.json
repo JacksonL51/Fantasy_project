@@ -1,0 +1,92 @@
+{
+  "preseason_vs_actual": {
+    "ours": 0.7255021026046692,
+    "espn": 0.7691488387200928,
+    "players": 270,
+    "ours_top100_hits": 73,
+    "ours_top100_median_actual": 58.5,
+    "espn_top100_hits": 72,
+    "espn_top100_median_actual": 59.5
+  },
+  "lines_vs_actual": {
+    "espn_projection": {
+      "value_spearman": 0.7438591177966115,
+      "MPG_mae": 3.587691224815285,
+      "PTS_mae": 3.0053989991462897,
+      "REB_mae": 0.9923369998989366,
+      "AST_mae": 0.7925387564322611,
+      "STL_mae": 0.3150159809417623,
+      "BLK_mae": 0.2357276346786521,
+      "TOV_mae": 0.4212647526995446,
+      "FG3M_mae": 0.5217170371814506,
+      "FG%_mae": 5.550198765012085,
+      "FT%_mae": 9.561720789600761
+    },
+    "our_preseason": {
+      "value_spearman": 0.7352439823323413,
+      "MPG_mae": 3.413644094001237,
+      "PTS_mae": 2.8944809263418287,
+      "REB_mae": 0.9172464440321584,
+      "AST_mae": 0.7471430198873807,
+      "STL_mae": 0.2990634052664128,
+      "BLK_mae": 0.21655681411320513,
+      "TOV_mae": 0.43869983400058593,
+      "FG3M_mae": 0.49805452484023904,
+      "FG%_mae": 5.537698563178927,
+      "FT%_mae": 9.846705010699072
+    }
+  },
+  "current_head_to_head": {
+    "players": 337,
+    "season_value_spearman": 0.9059929741566354,
+    "per_game_value_spearman": 0.9100436199272081,
+    "top100_overlap": 82,
+    "top50_overlap": 39
+  },
+  "stat_diffs": {
+    "MPG": {
+      "ours_minus_espn_mean": -1.472072072072072,
+      "mean_abs_diff": 2.494594594594594
+    },
+    "GP": {
+      "ours_minus_espn_mean": -6.031531531531532,
+      "mean_abs_diff": 6.5
+    },
+    "PTS": {
+      "ours_minus_espn_mean": -1.2629230722847626,
+      "mean_abs_diff": 1.9204346441834124
+    },
+    "REB": {
+      "ours_minus_espn_mean": -0.35892742221192536,
+      "mean_abs_diff": 0.6334845100746375
+    },
+    "AST": {
+      "ours_minus_espn_mean": -0.24045489840537945,
+      "mean_abs_diff": 0.5263110325758803
+    },
+    "STL": {
+      "ours_minus_espn_mean": -0.06506287074117018,
+      "mean_abs_diff": 0.1385373936620233
+    },
+    "BLK": {
+      "ours_minus_espn_mean": -0.06517941205523171,
+      "mean_abs_diff": 0.12408756659256164
+    },
+    "TOV": {
+      "ours_minus_espn_mean": -0.0903824832844524,
+      "mean_abs_diff": 0.22496932668603356
+    },
+    "FG3M": {
+      "ours_minus_espn_mean": -0.05918371420165134,
+      "mean_abs_diff": 0.33067415685641993
+    },
+    "FG%": {
+      "ours_minus_espn_mean": -0.8393078128927745,
+      "mean_abs_diff": 1.6746386406849567
+    },
+    "FT%": {
+      "ours_minus_espn_mean": 0.05654121415389719,
+      "mean_abs_diff": 2.952324795833909
+    }
+  }
+}

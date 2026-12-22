@@ -31,7 +31,9 @@ Steps (one function each)
 7. validate_projections / print_review
 """
 
+import os
 import sys
+import time
 
 import numpy as np
 import pandas as pd
@@ -1738,6 +1740,24 @@ def apply_injuries(
     return new_mpg, new_season_min, new_gp.rename("PROJECTED_GP"), rates, columns
 
 
+def write_csv_safely(frame: pd.DataFrame, path: Path) -> None:
+    """Write beside the file, then swap it in, so an open app never reads a half-written file.
+
+    Windows refuses the swap while another program is reading the file, so retry briefly.
+    """
+    path = Path(path)
+    temporary = path.with_name(f"{path.name}.tmp")
+    frame.to_csv(temporary, index=False)
+    for attempt in range(10):
+        try:
+            os.replace(temporary, path)
+            return
+        except PermissionError:
+            if attempt == 9:
+                raise
+            time.sleep(0.2)
+
+
 def write_projections(
     projections: pd.DataFrame, path: Path, out_path: Path, label: str
 ) -> pd.DataFrame:
@@ -1746,7 +1766,9 @@ def write_projections(
         out = projections["OUT_FOR_SEASON"].astype(bool)
         keep = ["PLAYER_ID", "PLAYER_NAME", "TEAM_ABBREVIATION", "INJURY_STATUS", "RETURN_DATE",
                 "GAMES_PLAYED_SO_FAR", "MODEL_GP"]
-        projections.loc[out, [c for c in keep if c in projections.columns]].to_csv(out_path, index=False)
+        write_csv_safely(
+            projections.loc[out, [c for c in keep if c in projections.columns]], out_path
+        )
         print(f"[{label}] out for season ({int(out.sum())}, written to {out_path}): "
               f"{', '.join(projections.loc[out, 'PLAYER_NAME'])}")
         projections = projections[~out].copy()
@@ -1777,7 +1799,7 @@ def write_projections(
         [column for column in csv_projections.columns if column not in metadata_columns]
         + metadata_columns
     ]
-    csv_projections.to_csv(path, index=False)
+    write_csv_safely(csv_projections, path)
     print(f"[{label}] wrote {len(projections)} rows to {path}")
     return projections
 

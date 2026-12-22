@@ -1,0 +1,36 @@
+.area {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 20;
+  max-width: calc(100vw - 28px);
+  transform: translateX(-50%);
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 6px 16px;
+  background: var(--ink);
+  border-radius: var(--radius);
+  color: var(--bg);
+}
+.toast button {
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+}
+.toast button:focus-visible {
+  outline-color: var(--bg);
+  outline-offset: -2px;
+}
+.toast .undo {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .area {
+    bottom: calc(var(--bar-height) + 12px);
+    width: max-content;
+  }
+}

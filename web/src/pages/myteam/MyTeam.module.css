@@ -1,0 +1,111 @@
+.topNotice {
+  margin-top: 16px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: 16px 0 4px;
+}
+.controls p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.controls .problem {
+  color: var(--bad-text);
+}
+.labeled {
+  display: grid;
+  gap: 4px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 12px;
+}
+.columns h2,
+.rosterHead h2 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+.notesList {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+.notesList li {
+  margin: 4px 0;
+}
+.bars {
+  width: 100%;
+  border-collapse: collapse;
+}
+.bars th,
+.bars td {
+  padding: 6px 0 6px 10px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: right;
+}
+.bars thead th {
+  border-bottom-color: var(--muted);
+  color: var(--muted);
+  font-weight: 600;
+}
+.bars th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.bars tbody th {
+  font-weight: 600;
+}
+.bars .barCell {
+  width: 45%;
+}
+.rosterHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 6px;
+}
+.rosterHead h2 {
+  margin: 0 8px 0 0;
+}
+.rosterHead h2 span {
+  font-weight: 400;
+}
+.missing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+.notes {
+  max-width: 75ch;
+  padding: 20px 0 48px;
+  color: var(--muted);
+}
+.notes summary {
+  cursor: pointer;
+  color: var(--ink);
+}
+.notes b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.notes li {
+  margin: 6px 0;
+}
+@media (max-width: 900px) {
+  .columns {
+    gap: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

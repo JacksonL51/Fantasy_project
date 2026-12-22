@@ -1,0 +1,32 @@
+/* Arena. See docs/ui-design.md. Blue and red are only for category strength. */
+:root {
+  --bg: #1a1c1e;
+  --raised: #24272a;
+  --hover: #2b2f32;
+  --ink: #efece5;
+  --muted: #aaa69d;
+  --line: #33373a;
+  --accent: #f2b134;
+  --on-accent: #1f1804;
+
+  --good-light: rgba(80, 145, 235, 0.17);
+  --good-strong: rgba(80, 145, 235, 0.46);
+  --bad-light: rgba(235, 95, 90, 0.15);
+  --bad-strong: rgba(235, 95, 90, 0.42);
+  /* The small strip has no numbers on it, so its colors can be stronger. */
+  --strip-good-light: rgba(80, 145, 235, 0.42);
+  --strip-good-strong: #5091eb;
+  --strip-bad-light: rgba(235, 95, 90, 0.42);
+  --strip-bad-strong: #eb5f5a;
+
+  --radius: 5px;
+  --bar-height: 56px;
+  --font: "Barlow Semi Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+  color-scheme: dark;
+}
+
+/* Blue and red strong enough to read as text or bars on the page. */
+:root {
+  --good-text: #7db4ff;
+  --bad-text: #ff958d;
+}

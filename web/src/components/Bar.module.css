@@ -1,0 +1,19 @@
+.track {
+  position: relative;
+  display: block;
+  height: 12px;
+  background: linear-gradient(var(--muted), var(--muted)) 50% 0 / 1px 100% no-repeat;
+}
+.track i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+.good {
+  left: 50%;
+  background: var(--good-text);
+}
+.bad {
+  right: 50%;
+  background: var(--bad-text);
+}

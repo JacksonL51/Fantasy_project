@@ -1,0 +1,1677 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NBA fantasy projections",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/meta": {
+      "get": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Meta",
+        "operationId": "meta_api_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Meta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/players": {
+      "get": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Players",
+        "description": "Every projected player, best first.",
+        "operationId": "players_api_players_get",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "current",
+                "preseason"
+              ],
+              "type": "string",
+              "default": "current",
+              "title": "View"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/players/{player_id}": {
+      "get": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Player",
+        "operationId": "player_api_players__player_id__get",
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Player Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rookies/details": {
+      "get": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Rookies",
+        "description": "Draft-age, size and college details for the rookies in either view.",
+        "operationId": "rookies_api_rookies_details_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RookieDetail"
+                  },
+                  "type": "array",
+                  "title": "Response Rookies Api Rookies Details Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/out-for-season": {
+      "get": {
+        "tags": [
+          "players"
+        ],
+        "summary": "Out For Season",
+        "description": "Players left out of the current projections because their season is over.",
+        "operationId": "out_for_season_api_out_for_season_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OutPlayer"
+                  },
+                  "type": "array",
+                  "title": "Response Out For Season Api Out For Season Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/teams": {
+      "get": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Read",
+        "operationId": "read_api_teams_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Create",
+        "description": "Save a new team and make it the active one.",
+        "operationId": "create_api_teams_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewTeam"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/teams/active": {
+      "put": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Activate",
+        "operationId": "activate_api_teams_active_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActiveTeam"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/teams/{team_id}": {
+      "patch": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Update",
+        "description": "Change only the fields sent.",
+        "operationId": "update_api_teams__team_id__patch",
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Team Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamChanges"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Delete",
+        "operationId": "delete_api_teams__team_id__delete",
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Team Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analysis/team": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Team",
+        "operationId": "team_api_analysis_team_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamAnalysis"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analysis/trade": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Trade",
+        "operationId": "trade_api_analysis_trade_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TradeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeAnalysis"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActiveTeam": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "ActiveTeam"
+      },
+      "AverageLine": {
+        "properties": {
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "gp": {
+            "type": "number",
+            "title": "Gp"
+          },
+          "mpg": {
+            "type": "number",
+            "title": "Mpg"
+          },
+          "per_game": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "PTS",
+                "FG3M",
+                "REB",
+                "AST",
+                "STL",
+                "BLK",
+                "TOV",
+                "FG",
+                "FT"
+              ]
+            },
+            "type": "object",
+            "title": "Per Game"
+          },
+          "scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "PTS",
+                "FG3M",
+                "REB",
+                "AST",
+                "STL",
+                "BLK",
+                "TOV",
+                "FG",
+                "FT"
+              ]
+            },
+            "type": "object",
+            "title": "Scores"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "gp",
+          "mpg",
+          "per_game",
+          "scores"
+        ],
+        "title": "AverageLine"
+      },
+      "CategoryInfo": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "PTS",
+              "FG3M",
+              "REB",
+              "AST",
+              "STL",
+              "BLK",
+              "TOV",
+              "FG",
+              "FT"
+            ],
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "short_label": {
+            "type": "string",
+            "title": "Short Label"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "is_percent": {
+            "type": "boolean",
+            "title": "Is Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "short_label",
+          "title",
+          "is_percent"
+        ],
+        "title": "CategoryInfo"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Injury": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "return_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Return Date"
+          },
+          "games_out": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Games Out"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "return_date",
+          "games_out"
+        ],
+        "title": "Injury"
+      },
+      "LeagueOut": {
+        "properties": {
+          "teams": {
+            "items": {
+              "$ref": "#/components/schemas/TeamOut"
+            },
+            "type": "array",
+            "title": "Teams"
+          },
+          "active_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Id"
+          },
+          "next_name": {
+            "type": "string",
+            "title": "Next Name"
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "teams",
+          "active_id",
+          "next_name",
+          "problem"
+        ],
+        "title": "LeagueOut"
+      },
+      "Meta": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryInfo"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "roster_size": {
+            "type": "integer",
+            "title": "Roster Size"
+          },
+          "default_league_size": {
+            "type": "integer",
+            "title": "Default League Size"
+          },
+          "min_league_size": {
+            "type": "integer",
+            "title": "Min League Size"
+          },
+          "max_league_size": {
+            "type": "integer",
+            "title": "Max League Size"
+          },
+          "max_team_name_length": {
+            "type": "integer",
+            "title": "Max Team Name Length"
+          },
+          "tint_light_from": {
+            "type": "number",
+            "title": "Tint Light From"
+          },
+          "tint_strong_from": {
+            "type": "number",
+            "title": "Tint Strong From"
+          },
+          "trade_category_move": {
+            "type": "number",
+            "title": "Trade Category Move"
+          },
+          "views": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "current",
+                "preseason"
+              ]
+            },
+            "type": "array",
+            "title": "Views"
+          }
+        },
+        "type": "object",
+        "required": [
+          "categories",
+          "roster_size",
+          "default_league_size",
+          "min_league_size",
+          "max_league_size",
+          "max_team_name_length",
+          "tint_light_from",
+          "tint_strong_from",
+          "trade_category_move",
+          "views"
+        ],
+        "title": "Meta"
+      },
+      "NewTeam": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "league_size": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 16.0,
+                "minimum": 6.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "League Size"
+          },
+          "roster": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 13,
+            "title": "Roster",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "NewTeam"
+      },
+      "OutPlayer": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "team": {
+            "type": "string",
+            "title": "Team"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "team"
+        ],
+        "title": "OutPlayer"
+      },
+      "Player": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "team": {
+            "type": "string",
+            "title": "Team"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "injury": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Injury"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_rookie": {
+            "type": "boolean",
+            "title": "Is Rookie"
+          },
+          "draft_pick": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft Pick"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "gp": {
+            "type": "number",
+            "title": "Gp"
+          },
+          "mpg": {
+            "type": "number",
+            "title": "Mpg"
+          },
+          "per_game": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "PTS",
+                "FG3M",
+                "REB",
+                "AST",
+                "STL",
+                "BLK",
+                "TOV",
+                "FG",
+                "FT"
+              ]
+            },
+            "type": "object",
+            "title": "Per Game"
+          },
+          "totals": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "PTS",
+                "FG3M",
+                "REB",
+                "AST",
+                "STL",
+                "BLK",
+                "TOV",
+                "FG",
+                "FT"
+              ]
+            },
+            "type": "object",
+            "title": "Totals"
+          },
+          "scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "PTS",
+                "FG3M",
+                "REB",
+                "AST",
+                "STL",
+                "BLK",
+                "TOV",
+                "FG",
+                "FT"
+              ]
+            },
+            "type": "object",
+            "title": "Scores"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "rank",
+          "name",
+          "team",
+          "note",
+          "injury",
+          "is_rookie",
+          "draft_pick",
+          "value",
+          "gp",
+          "mpg",
+          "per_game",
+          "totals",
+          "scores"
+        ],
+        "title": "Player"
+      },
+      "PlayerDetail": {
+        "properties": {
+          "player": {
+            "$ref": "#/components/schemas/Player"
+          },
+          "played_gp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Played Gp"
+          },
+          "played_minutes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Played Minutes"
+          },
+          "remaining_gp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Gp"
+          },
+          "remaining_mpg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Mpg"
+          },
+          "minutes_this_season_weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes This Season Weight"
+          },
+          "preseason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PreseasonLine"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rookie": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RookieDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "player",
+          "played_gp",
+          "played_minutes",
+          "remaining_gp",
+          "remaining_mpg",
+          "minutes_this_season_weight",
+          "preseason",
+          "rookie"
+        ],
+        "title": "PlayerDetail"
+      },
+      "PlayerList": {
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "current",
+              "preseason"
+            ],
+            "title": "View"
+          },
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "players": {
+            "items": {
+              "$ref": "#/components/schemas/Player"
+            },
+            "type": "array",
+            "title": "Players"
+          }
+        },
+        "type": "object",
+        "required": [
+          "view",
+          "as_of",
+          "updated_at",
+          "players"
+        ],
+        "title": "PlayerList"
+      },
+      "PreseasonLine": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "gp": {
+            "type": "number",
+            "title": "Gp"
+          },
+          "mpg": {
+            "type": "number",
+            "title": "Mpg"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "value",
+          "gp",
+          "mpg"
+        ],
+        "title": "PreseasonLine"
+      },
+      "RookieDetail": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          },
+          "college": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College"
+          },
+          "college_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College Year"
+          },
+          "college_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College Class"
+          },
+          "college_gp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College Gp"
+          },
+          "college_pts": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College Pts"
+          },
+          "college_reb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College Reb"
+          },
+          "college_ast": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College Ast"
+          },
+          "college_stl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College Stl"
+          },
+          "college_blk": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College Blk"
+          },
+          "college_bpm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "College Bpm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "age",
+          "position",
+          "height",
+          "college",
+          "college_year",
+          "college_class",
+          "college_gp",
+          "college_pts",
+          "college_reb",
+          "college_ast",
+          "college_stl",
+          "college_blk",
+          "college_bpm"
+        ],
+        "title": "RookieDetail"
+      },
+      "TeamAnalysis": {
+        "properties": {
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "average_gp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Gp"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/TeamCategory"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "feedback": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Feedback"
+          },
+          "not_projected": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Not Projected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "size",
+          "average_gp",
+          "categories",
+          "feedback",
+          "not_projected"
+        ],
+        "title": "TeamAnalysis"
+      },
+      "TeamCategory": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "PTS",
+              "FG3M",
+              "REB",
+              "AST",
+              "STL",
+              "BLK",
+              "TOV",
+              "FG",
+              "FT"
+            ],
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "per_game": {
+            "type": "number",
+            "title": "Per Game"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "total",
+          "per_game",
+          "score"
+        ],
+        "title": "TeamCategory"
+      },
+      "TeamChanges": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "league_size": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 16.0,
+                "minimum": 6.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "League Size"
+          },
+          "roster": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array",
+                "maxItems": 13
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roster"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TeamChanges"
+      },
+      "TeamOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "league_size": {
+            "type": "integer",
+            "title": "League Size"
+          },
+          "roster": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Roster"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "league_size",
+          "roster"
+        ],
+        "title": "TeamOut"
+      },
+      "TeamRequest": {
+        "properties": {
+          "roster": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 13,
+            "title": "Roster"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "roster"
+        ],
+        "title": "TeamRequest"
+      },
+      "TradeAnalysis": {
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "overall_change": {
+            "type": "number",
+            "title": "Overall Change"
+          },
+          "value_out": {
+            "type": "number",
+            "title": "Value Out"
+          },
+          "value_in": {
+            "type": "number",
+            "title": "Value In"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/TradeCategory"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "improved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Improved"
+          },
+          "declined": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Declined"
+          },
+          "dropped": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Dropped"
+          },
+          "replacements": {
+            "type": "integer",
+            "title": "Replacements"
+          },
+          "giving_average": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AverageLine"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "getting_average": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AverageLine"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "not_projected": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Not Projected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "verdict",
+          "overall_change",
+          "value_out",
+          "value_in",
+          "categories",
+          "improved",
+          "declined",
+          "dropped",
+          "replacements",
+          "giving_average",
+          "getting_average",
+          "not_projected"
+        ],
+        "title": "TradeAnalysis"
+      },
+      "TradeCategory": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "PTS",
+              "FG3M",
+              "REB",
+              "AST",
+              "STL",
+              "BLK",
+              "TOV",
+              "FG",
+              "FT"
+            ],
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "before": {
+            "type": "number",
+            "title": "Before"
+          },
+          "after": {
+            "type": "number",
+            "title": "After"
+          },
+          "move": {
+            "type": "number",
+            "title": "Move"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "before",
+          "after",
+          "move"
+        ],
+        "title": "TradeCategory"
+      },
+      "TradeRequest": {
+        "properties": {
+          "roster": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 13,
+            "title": "Roster"
+          },
+          "giving": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 13,
+            "title": "Giving",
+            "default": []
+          },
+          "getting": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 13,
+            "title": "Getting",
+            "default": []
+          },
+          "league_size": {
+            "type": "integer",
+            "maximum": 16.0,
+            "minimum": 6.0,
+            "title": "League Size"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "roster",
+          "league_size"
+        ],
+        "title": "TradeRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

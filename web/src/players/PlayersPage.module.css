@@ -1,0 +1,100 @@
+.page {
+  --tools-height: var(--bar-height); /* the table header sticks below this */
+}
+.tools {
+  position: sticky;
+  top: calc(var(--bar-height) + 1px);
+  z-index: 8;
+  background: var(--bg);
+}
+.toolsInner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--tools-height);
+}
+.search {
+  width: 180px;
+  min-width: 90px;
+  flex-shrink: 1;
+}
+.colors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.colors input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.count {
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.phoneSort {
+  display: none;
+}
+.empty {
+  padding: 40px 0;
+  text-align: center;
+}
+.notes {
+  max-width: 75ch;
+  padding: 18px 0 48px;
+  color: var(--muted);
+}
+.notes p {
+  margin: 0 0 6px;
+}
+.notes summary {
+  cursor: pointer;
+  color: var(--ink);
+}
+.notes b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.notes li {
+  margin: 6px 0;
+}
+@media (max-width: 1100px) {
+  .toolsInner .count {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+}
+/* Rookies has more controls, so they take two rows before they'd run off the side. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .rookies {
+    --tools-height: 104px;
+  }
+  .rookies .toolsInner {
+    flex-wrap: wrap;
+    align-content: center;
+  }
+}
+@media (max-width: 760px) {
+  .tools {
+    position: static;
+  }
+  .toolsInner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 10px;
+  }
+  .phoneSort {
+    display: flex;
+    gap: 10px;
+  }
+  .search {
+    flex: 1;
+    width: 120px;
+    min-width: 120px;
+  }
+}

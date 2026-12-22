@@ -6,6 +6,18 @@
       "runtimeExecutable": "C:/Users/jacks/venv/Scripts/python.exe",
       "runtimeArgs": ["-m", "streamlit", "run", "src/dashboard.py", "--server.headless", "true", "--server.port", "8502", "--browser.gatherUsageStats", "false"],
       "port": 8502
+    },
+    {
+      "name": "api",
+      "runtimeExecutable": "C:/Users/jacks/venv/Scripts/python.exe",
+      "runtimeArgs": ["src/serve.py", "--dev", "--port", "8601"],
+      "port": 8601
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "web"],
+      "port": 5173
     }
   ]
 }
